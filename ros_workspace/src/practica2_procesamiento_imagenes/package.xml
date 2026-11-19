@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>practica2_procesamiento_imagenes</name>
+  <version>0.0.0</version>
+  <description>Ingesta, calibración y procesamiento de imágenes de una cámara USB</description>
+  <maintainer email="xabatmaortua@gmail.com">Xabat</maintainer>
+  <license>Apache-2.0</license>
+
+  <depend>rclpy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>cv_bridge</depend>
+  <depend>ament_index_python</depend>
+  <depend>python3-opencv</depend>
+  <depend>python3-numpy</depend>
+  <depend>python3-yaml</depend>
+
+  <exec_depend>usb_cam</exec_depend>
+  <exec_depend>rqt_image_view</exec_depend>
+  <exec_depend>camera_calibration</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
