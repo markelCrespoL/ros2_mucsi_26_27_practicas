@@ -23,6 +23,7 @@ setup(
     license='Apache-2.0',
     entry_points={
         'console_scripts': [
+            'captura_imagenes = practica2_procesamiento_imagenes.captura_imagenes:main',
         ],
     },
 )
