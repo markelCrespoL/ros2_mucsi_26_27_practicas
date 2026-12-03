@@ -24,6 +24,7 @@ setup(
     entry_points={
         'console_scripts': [
             'captura_imagenes = practica2_procesamiento_imagenes.captura_imagenes:main',
+            'rectificador_imagenes = practica2_procesamiento_imagenes.rectificador_imagenes:main',
         ],
     },
 )
