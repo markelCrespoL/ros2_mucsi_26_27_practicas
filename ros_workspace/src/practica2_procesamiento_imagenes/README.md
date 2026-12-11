@@ -47,7 +47,7 @@ Parámetros: `topic_imagen`, `numero_imagenes`, `umbral_diferencia`, `directorio
 Con la cámara publicando (`--size` = esquinas **interiores** del tablero, `--square` = lado en metros):
 
 ```bash
-ros2 run camera_calibration cameracalibrator --size 8x6 --square 0.025 --ros-args -r image:=/usb_cam/image_raw -p camera:=/usb_cam
+ros2 run camera_calibration cameracalibrator --size 8x6 --square 0.025 --no-service-check --ros-args -r image:=/usb_cam/image_raw
 ```
 
 Mover el tablero por toda la imagen (cerca, lejos, esquinas, inclinado) hasta que las barras X, Y, Size y Skew estén en verde, pulsar **CALIBRATE** y después **SAVE**. Se genera `/tmp/calibrationdata.tar.gz`; extraer el `ost.yaml` y copiarlo al paquete:

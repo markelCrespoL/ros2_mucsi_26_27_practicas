@@ -25,8 +25,8 @@ def generate_launch_description() -> LaunchDescription:
                 "video_device": dispositivo,
                 "image_width": ANCHO_IMAGEN_PX,
                 "image_height": ALTO_IMAGEN_PX,
-                # yuyv lo soportan casi todas las webcams; mjpeg falla en algunas
-                "pixel_format": "yuyv",
+                "pixel_format": LaunchConfiguration("formato_pixel"),
+                "framerate": LaunchConfiguration("fps"),
                 "camera_frame_id": "usb_cam",
                 "io_method": "mmap",
             }
@@ -47,6 +47,19 @@ def generate_launch_description() -> LaunchDescription:
                 "dispositivo",
                 default_value="/dev/video0",
                 description="Dispositivo de la cámara (ls /dev/video*)",
+            ),
+            DeclareLaunchArgument(
+                "fps",
+                default_value="10.0",
+                # Con la cámara pasada a WSL por usbipd, a 30 FPS usb_cam da "Select timeout"
+                description="Imágenes por segundo",
+            ),
+            DeclareLaunchArgument(
+                "formato_pixel",
+                # La imagen llega comprimida en MJPEG y usb_cam la publica en RGB. yuyv va sin
+                # comprimir y pesa tanto que por usbipd también provoca "Select timeout"
+                default_value="mjpeg2rgb",
+                description="Formato de usb_cam (mjpeg2rgb o yuyv)",
             ),
             camara,
             visor,
